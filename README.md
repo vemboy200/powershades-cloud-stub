@@ -71,6 +71,8 @@ In `listen` mode the shade keeps one connection open and sends a short message a
 
 Shades connected to the real PowerShades cloud do the same, so this isn't caused by the stub. In testing, one shade on the real cloud also flashed its LED several times overnight; the `listen` shades didn't.
 
+If the stub stops (for example after a power outage, if it isn't set to restart), a redirected shade can't reach anything: its green LED blinks 4 times in a loop, which PowerShades' LED guide lists as "attempting connection to PowerShades Cloud Server". It still works locally. Use `restart: unless-stopped` (the default in this compose file) so it comes back on its own.
+
 The server only accepts the IPs in `ALLOWED_CLIENTS`, so it can't be used as an open relay.
 
 ## Logs and viewer
