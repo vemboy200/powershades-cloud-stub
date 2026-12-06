@@ -9,12 +9,14 @@ A tiny server that stands in for the PowerShades cloud on your own network, so P
 
 Shades are controlled locally over UDP, but each one also keeps a TCP connection to PowerShades' server on port 60. Cutting that connection off makes the shade misbehave:
 
-| How the cloud was cut off | What happened |
+| Situation | What happened |
 |---|---|
-| "Disable TCP Cloud" setting on the shade | Dropped off the network every 1-2 minutes |
+| Cloud reachable (normal) | About one short drop a day, when it reconnects |
+| This stub, `listen` mode | Same as normal: one short drop a day (7-day test on two Gen 1 shades) |
 | DNS block (NXDOMAIN for powershades.com) | Dropped off for ~12 s every 5-10 minutes |
-| Cloud reachable (normal) | 1-2 short drops a day, when it reconnects |
-| This stub, `listen` mode | 1 short drop a day, when it reconnects (same as normal) |
+| The name resolves but nothing answers (this stub was down for ~10 hours after a power cut) | Green LED blinked 4 times in a loop, but the shade stayed available |
+| "Disable TCP Cloud" setting on the shade | Dropped off the network every 1-2 minutes |
+| Full internet outage | Untested. The shade only reaches out to the cloud when it opens a new connection: at its daily check-in, or when its open connection breaks. So an outage that doesn't overlap one of those likely goes unnoticed. If it does overlap one, which of the rows above you'd get is unknown |
 
 The idea here: let powershades.com resolve to a machine on your network, so the shade has something to connect to. It never needs to work, it just needs the shade to be happy enough to keep answering local commands.
 
@@ -95,7 +97,7 @@ Replay keeps the shade available, but the handshake fails within seconds and the
 
 ## Status
 
-- [x] `listen` on Gen 1: works. Tested for about 2 days on two shades: one short drop and one or two LED flashes a day, the same as shades on the real cloud.
+- [x] `listen` on Gen 1: works. Tested for 7 days on two shades: one short drop and one or two LED flashes a day per shade, the same as shades on the real cloud. The two longer drops in that time came from a power cut and unplugged network gear, and also hit a shade on the real cloud.
 - [x] `replay` on Gen 1: keeps the shade available, but reconnects constantly and keeps the LED lit (see [Replay mode](#replay-mode)).
 - [ ] Gen 2 shades: untested. They connect to cloudserver.powershades.com instead, which the DNS rule above also covers. Reports are welcome.
 
