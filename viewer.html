@@ -73,11 +73,14 @@
   .btn { padding: 2px 10px; }
   select.btn { appearance: none; -webkit-appearance: none; padding-right: 26px; }
   .pick { position: relative; display: inline-flex; }
-  .pick::after { content: ""; position: absolute; right: 16px; top: 50%; width: 2px; height: 4px; background: var(--dim); color: var(--dim); pointer-events: none;
-    box-shadow: -2px -2px currentColor, 2px -2px currentColor, -4px -4px currentColor, 4px -4px currentColor; }
-  label { display: inline-flex; gap: 6px; align-items: center; color: var(--dim); font-size: 14px; }
-  input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 2px solid var(--ink); background: var(--card); cursor: pointer; }
-  input[type=checkbox]:checked { background: var(--fill); box-shadow: inset 0 0 0 2px var(--card); }
+  .pick::after { content: ""; position: absolute; right: 13px; top: 50%; margin-top: -3px; background: var(--dim); pointer-events: none; width: 10px; height: 6px;
+    clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px); }
+  label { display: inline-flex; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; align-items: center; color: var(--dim); font-size: 14px; }
+  /* ClassDash's toggle switch. Its track and knob shapes come from makeToggle() below. */
+  .toggle { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 40px; height: 22px; margin: 0; cursor: pointer; background: var(--t-off) no-repeat; }
+  .toggle:checked { background-image: var(--t-on); }
+  .toggle::before { content: ""; position: absolute; background: var(--ink); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .toggle:checked::before { background: var(--card); }
 
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
   .stat { padding: 4px 4px 2px; }
@@ -87,9 +90,10 @@
   details { margin-bottom: 10px; padding: 0 2px; }
   summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::before { content: ""; align-self: center; width: 4px; height: 2px; margin: 0 4px; background: var(--dim); color: var(--dim);
-    box-shadow: -2px -2px currentColor, -2px 2px currentColor, -4px -4px currentColor, -4px 4px currentColor; }
-  [open] > summary::before { width: 2px; height: 4px; margin: 0 5px; box-shadow: -2px -2px currentColor, 2px -2px currentColor, -4px -4px currentColor, 4px -4px currentColor; }
+  summary::before { content: ""; align-self: center; margin: 0 2px; background: var(--dim); width: 6px; height: 10px;
+    clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 8px, 2px 8px, 2px 10px, 0 10px); }
+  [open] > summary::before { margin: 0; width: 10px; height: 6px;
+    clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px); }
   .sid { font-weight: 700; }
   summary .live { color: var(--accent); font-size: 13px; font-weight: 700; margin-left: auto; }
   summary .closed { color: var(--dim); font-size: 13px; margin-left: auto; }
@@ -136,7 +140,7 @@
         <option value="shade">Shade → cloud</option>
         <option value="cloud">Cloud → shade</option>
       </select></span>
-      <label><input type="checkbox" id="auto" checked> Auto-refresh</label>
+      <label><input type="checkbox" class="toggle" id="auto" checked> Auto-refresh</label>
       <button class="btn primary" id="refresh">Refresh</button>
     </div>
     <div class="stats" id="stats"></div>
@@ -175,8 +179,59 @@ function makeFrames() {
   set("btn-hover", "btn", c("accent"), c("card"));
   set("primary", "btn", c("ink"), c("fill"));
   set("pill", "pill", c("ink"), c("line"));
+  const track = (fill) => cells(20, 11, (x, y) => !inCapsule(x, y, 20, 11) ? null : inCapsule(x - 1, y - 1, 18, 9) ? fill : c("ink"));
+  document.documentElement.style.setProperty("--t-off", track(c("card")));
+  document.documentElement.style.setProperty("--t-on", track(c("accent")));
+}
+
+// A grid of 2px cells as an SVG; colourAt gives each cell's colour, or null for empty.
+function cells(w, h, colourAt) {
+  let body = "";
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const colour = colourAt(x, y);
+    if (colour) body += `<rect x='${x * 2}' y='${y * 2}' width='2' height='2' fill='${colour}'/>`;
+  }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w * 2}' height='${h * 2}' shape-rendering='crispEdges'>${body}</svg>`)}")`;
+}
+function inCapsule(x, y, w, h) {
+  const r = h / 2, dx = x + 0.5 - Math.min(Math.max(x + 0.5, r), w - r), dy = y + 0.5 - r;
+  return dx * dx + dy * dy <= r * r;
+}
+
+// The switch, from ClassDash: the knob squeezes while held, and lands on the
+// other end smeared toward the middle before it snaps round.
+function makeToggle() {
+  const knob = {"": [7, 7], ".tg-press": [8, 6], ".tg-land0": [10, 5], ".tg-land1": [9, 6], ".tg-land2": [8, 7]};
+  const style = document.createElement("style");
+  style.textContent = Object.entries(knob).map(([cls, [w, h]]) => {
+    const mask = cells(w, h, (x, y) => ((x + 0.5) / (w / 2) - 1) ** 2 + ((y + 0.5) / (h / 2) - 1) ** 2 <= 1 ? "#000" : null);
+    return `.toggle${cls}::before { width: ${w * 2}px; height: ${h * 2}px; top: ${11 - h}px; left: 4px; -webkit-mask-image: ${mask}; mask-image: ${mask}; }
+      .toggle${cls}:checked::before { left: ${36 - w * 2}px; }`;
+  }).join("\n");
+  document.head.append(style);
+
+  const el = $("auto"), landings = ["tg-land0", "tg-land1", "tg-land2"], ms = [45, 45, 40];
+  let timer;
+  const release = () => el.classList.remove("tg-press");
+  const press = () => { clearTimeout(timer); el.classList.remove(...landings); el.classList.add("tg-press"); };
+  el.closest("label").addEventListener("pointerdown", (e) => { if (e.button === 0) press(); });
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+  el.addEventListener("keydown", (e) => { if (e.key === " " && !e.repeat) press(); });
+  addEventListener("keyup", (e) => { if (e.key === " ") release(); });
+  el.addEventListener("change", () => {
+    release();
+    clearTimeout(timer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const step = (i) => {
+      el.classList.remove(...landings);
+      if (i < landings.length) { el.classList.add(landings[i]); timer = setTimeout(step, ms[i], i + 1); }
+    };
+    step(0);
+  });
 }
 makeFrames();
+makeToggle();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", makeFrames);
 
 function hexdump(hex) {
