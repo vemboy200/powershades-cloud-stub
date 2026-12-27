@@ -79,7 +79,7 @@ The server only accepts the IPs in `ALLOWED_CLIENTS`, so it can't be used as an 
 
 ## Logs and viewer
 
-Every connection is logged to `logs/relay-YYYY-MM-DD.log` (readable hexdump) and `.jsonl` (one record per chunk). A read-only viewer runs on port 8060 (`WEB_PORT`, 0 turns it off): it shows which shades are connected right now, and the log for each day. Set `SHADE_NAMES` (e.g. `192.168.1.50=Kitchen,192.168.1.51=Office`) to see names instead of IPs. The page loads nothing from the internet.
+Every connection is logged to `logs/relay-YYYY-MM-DD.log` (readable hexdump) and `.jsonl` (one record per chunk). A viewer page runs on port 8060 (`WEB_PORT`, 0 turns it off): it shows which shades are connected right now, and the log for each day. Press Edit in the corner to name your shades; the names are kept in `logs/names.json`. You can also set them with `SHADE_NAMES` (e.g. `192.168.1.50=Kitchen,192.168.1.51=Office`). Names are the only thing the page can change, but there's no login, so anyone on your network can. The page loads nothing from the internet.
 
 Logs can contain your shades' serial numbers or keys. Keep the viewer on your home network and scrub logs before sharing them.
 

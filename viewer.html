@@ -33,10 +33,10 @@
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
   /* Pixel frames: drawn by makeFrames() below from the colours above. */
-  .tile, .btn, .pill { border-style: solid; background: transparent; border-image-repeat: stretch; }
+  .tile, .btn, .pill, .name { border-style: solid; background: transparent; border-image-repeat: stretch; }
   .tile { border-width: 12px; border-image-source: var(--f-tile); border-image-slice: 10 fill; border-image-width: 10px; }
   .tile.ghost { border-image-source: var(--f-ghost); }
-  .btn { border-width: 6px; border-image-source: var(--f-btn); border-image-slice: 8 fill; border-image-width: 8px; }
+  .btn, .name { border-width: 6px; border-image-source: var(--f-btn); border-image-slice: 8 fill; border-image-width: 8px; }
   .pill { border-width: 4px; border-image-source: var(--f-pill); border-image-slice: 6 fill; border-image-width: 6px; }
   .btn.primary { border-image-source: var(--f-primary); color: var(--on-fill); }
   @media (hover: hover) {
@@ -79,6 +79,18 @@
   .pick::after { content: ""; position: absolute; right: 13px; top: 50%; margin-top: -3px; background: var(--dim); pointer-events: none; width: 10px; height: 6px;
     clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px); }
   label { display: inline-flex; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; align-items: center; color: var(--dim); font-size: 14px; }
+  /* Edit, in the bottom right corner like ClassDash's: shows each shade's name as a box to type in. */
+  .edit { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 2px; }
+  .edit[hidden] { display: none; }
+  .edit::before { content: ""; width: 32px; height: 32px; background: currentColor; -webkit-mask: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAaUlEQVR42u2WOw7AIAxDU9T7X9ksTAwtHxlwyJPYIOAnFDALHIMyPkm7T/mQkjfv5coARvZ0YQBVrS4T0gbwUwMSd4DW4Vrnp2uTSxmgJJcwQE1+jIGX8BbcY2AqucR/ABNrzUUfCIIlZMaWGxQ5wyQvAAAAAElFTkSuQmCC) no-repeat; mask: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAaUlEQVR42u2WOw7AIAxDU9T7X9ksTAwtHxlwyJPYIOAnFDALHIMyPkm7T/mQkjfv5coARvZ0YQBVrS4T0gbwUwMSd4DW4Vrnp2uTSxmgJJcwQE1+jIGX8BbcY2AqucR/ABNrzUUfCIIlZMaWGxQ5wyQvAAAAAElFTkSuQmCC) no-repeat; }
+  .editing .edit { color: var(--accent); }
+  .editing #shades > .tile { outline: 2px dashed var(--dim); outline-offset: 2px; }
+  .editing .shade > div { flex: 1; }
+  .name { width: 100%; min-width: 0; margin: 0 0 2px; padding: 0 4px; font: inherit; font-weight: 700; color: var(--text); border-radius: 0; border-image-source: var(--f-field); }
+  .name::placeholder { color: var(--dim); font-weight: 400; }
+  .name:focus { outline: none; border-image-source: var(--f-field-on); }
+  .name.bad { border-image-source: var(--f-field-bad); }
+
   /* ClassDash's toggle switch. Its track and knob shapes come from makeToggle() below. */
   .toggle { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 40px; height: 22px; margin: 0; cursor: pointer; background: var(--t-off) no-repeat; }
   .toggle:checked { background-image: var(--t-on); }
@@ -110,7 +122,7 @@
   pre { font: 12px/1.5 var(--mono); margin: 8px 0 0; padding: 8px 10px; background: var(--bg); border: 2px solid var(--line); overflow-x: auto; }
   .empty { text-align: center; color: var(--dim); padding: 28px 16px; }
 
-  footer { border-top: 2px solid var(--line); padding: 20px 0 32px; color: var(--dim); font-size: 13px; }
+  footer { border-top: 2px solid var(--line); padding: 20px 0 80px; color: var(--dim); font-size: 13px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
   footer p { margin: 0; flex: 1 1 300px; }
   footer p a { color: inherit; }
@@ -155,10 +167,12 @@
     <div id="sessions"></div>
   </section>
 </main>
+<button class="btn edit" id="edit" aria-pressed="false" title="Edit the shades' names" hidden>Edit</button>
 <footer><div class="wrap"><a class="clottie" href="https://clottie.com" target="_blank" rel="noopener noreferrer" aria-label="Clottie"></a><p>Not affiliated with PowerShades. Log days are in UTC, times are in your time zone. This page shows raw traffic, so keep it on your home network. <span id="updated"></span><br><a href="https://github.com/vemboy200/powershades-cloud-stub" target="_blank" rel="noopener noreferrer">Open source</a> under the <a href="https://github.com/vemboy200/powershades-cloud-stub/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>, except the <a href="https://github.com/vemboy200/powershades-cloud-stub/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">logos and artwork</a>.</p></div></footer>
 <script>
 const $ = (id) => document.getElementById(id);
 const openSessions = new Set();
+let editing = false;
 const QUIET_AFTER = 10 * 60e3; // a connected shade sends something about every 2 minutes
 let info = null, records = [], recordsDay = null, drawn = "";
 
@@ -186,6 +200,9 @@ function makeFrames() {
   set("btn", "btn", c("ink"), c("card"));
   set("btn-hover", "btn", c("accent"), c("card"));
   set("primary", "btn", c("ink"), c("fill"));
+  set("field", "btn", c("ink"), c("bg"));
+  set("field-on", "btn", c("accent"), c("bg"));
+  set("field-bad", "btn", c("bad"), c("bg"));
   set("pill", "pill", c("ink"), c("line"));
   const track = (fill) => cells(20, 11, (x, y) => !inCapsule(x, y, 20, 11) ? null : inCapsule(x - 1, y - 1, 18, 9) ? fill : c("ink"));
   document.documentElement.style.setProperty("--t-off", track(c("card")));
@@ -286,10 +303,15 @@ async function loadInfo() {
   $("info").textContent = info.mode === "listen"
     ? `Standing in for the PowerShades cloud on port ${info.port}. It picks up, never answers, and keeps the shades happy.`
     : `Standing in for the PowerShades cloud on port ${info.port}. Shades in relay mode are passed through to ${info.upstream}.`;
-  $("shades").innerHTML = [...info.shades].sort((a, b) => (a.name && b.name ? a.name.localeCompare(b.name) : !!b.name - !!a.name)).map(shade).join("");
+  $("edit").hidden = !info.can_rename; // not there on an older relay.py
+  if (!editing) drawShades();
   const sel = $("day"), prev = sel.value, wasNewest = !prev || prev === sel.options[0]?.value;
   sel.innerHTML = info.days.map(d => `<option>${d}</option>`).join("") || "<option value=''>No logs yet</option>";
   sel.value = !wasNewest && info.days.includes(prev) ? prev : (info.days[0] || "");
+}
+
+function drawShades() {
+  $("shades").innerHTML = [...info.shades].sort((a, b) => (a.name && b.name ? a.name.localeCompare(b.name) : !!b.name - !!a.name)).map(shade).join("");
 }
 
 function shade(s) {
@@ -299,9 +321,9 @@ function shade(s) {
     [cls, state] = quiet ? ["quiet", "Gone quiet"] : ["ok", "Connected"];
     detail = s.last ? `Last heard ${ago(s.last)}` : `Connected ${ago(s.since)}`;
   }
-  const extra = [s.name && s.ip, s.mode !== info.mode && info.mode.includes(",") && s.mode].filter(Boolean).join(" · ");
+  const extra = [(s.name || editing) && s.ip, s.mode !== info.mode && info.mode.includes(",") && s.mode].filter(Boolean).join(" · ");
   return `<div class="tile ${cls === "off" ? "ghost" : ""}"><div class="shade"><span class="icon ${cls}"></span><div>
-    <b>${esc(s.name || s.ip)}</b><span class="state ${cls}">${state}</span>
+    ${editing ? `<input class="name" data-ip="${esc(s.ip)}" value="${esc(s.name || "")}" placeholder="Name" maxlength="40" aria-label="Name for ${esc(s.ip)}">` : `<b>${esc(s.name || s.ip)}</b>`}<span class="state ${cls}">${state}</span>
     <span class="muted">${detail}</span>${extra ? `<span class="muted">${esc(extra)}</span>` : ""}</div></div></div>`;
 }
 
@@ -325,7 +347,7 @@ function render() {
     if (r.hex !== undefined) { chunks++; (r.event === "shade->cloud" ? (up += r.hex.length / 2) : (down += r.hex.length / 2)); }
   }
   // Skip the redraw when nothing changed, so scrolling and selecting text aren't interrupted.
-  const sig = JSON.stringify([recordsDay, filter, records.length, records.at(-1)?.time, info.live, [...openSessions]]);
+  const sig = JSON.stringify([recordsDay, filter, records.length, records.at(-1)?.time, info.live, info.shades.map(s => s.name), [...openSessions]]);
   if (sig === drawn) return;
   drawn = sig;
 
@@ -379,6 +401,42 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest(".copy");
   if (!b) return;
   navigator.clipboard?.writeText(b.dataset.hex).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy hex", 1200); });
+});
+
+// Names save as you leave a box (or press Enter). Done and Esc both end editing, like in ClassDash.
+let saving = Promise.resolve();
+async function saveName(input) {
+  const ip = input.dataset.ip, name = input.value.trim();
+  try {
+    const res = await fetch("api/name", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ip, name})});
+    if (!res.ok) throw new Error(res.status);
+    input.classList.remove("bad");
+    return true;
+  } catch (e) {
+    input.classList.add("bad");
+    input.title = "Couldn't save this name";
+    return false;
+  }
+}
+async function setEditing(on) {
+  if (!on) {
+    document.activeElement?.blur(); // saves the box being typed in
+    await saving;
+    if (document.querySelector(".name.bad")) return; // keep it on screen instead of losing what was typed
+  }
+  editing = on;
+  document.body.classList.toggle("editing", on);
+  $("edit").textContent = on ? "Done" : "Edit";
+  $("edit").setAttribute("aria-pressed", on);
+  drawShades();
+  if (!on) refresh();
+}
+$("edit").onclick = () => setEditing(!editing);
+$("shades").addEventListener("change", (e) => { if (e.target.matches(".name")) saving = Promise.all([saving, saveName(e.target)]); });
+document.addEventListener("keydown", (e) => {
+  if (!editing) return;
+  if (e.key === "Enter" && e.target.matches(".name")) e.target.blur();
+  if (e.key === "Escape") setEditing(false);
 });
 
 let ticks = 0;
