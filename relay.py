@@ -14,6 +14,7 @@ Settings (environment):
                    real server - the shade gets no replies, like an outage)
                    or "replay" (play back a recorded server side, see below)
   CLIENT_MODES     per-shade override, e.g. "192.168.1.51=replay"
+  SHADE_NAMES      optional names for the viewer, e.g. "192.168.1.51=Kitchen"
   REPLAY_FILE      recorded session to play back in replay mode
                    (default /app/replay.json, made by make_replay.py)
   LOG_DIR          where logs go (default /logs)
@@ -37,13 +38,22 @@ CLIENT_MODES = dict(
     for item in os.environ.get("CLIENT_MODES", "").split(",")
     if "=" in item
 )
+SHADE_NAMES = dict(
+    item.strip().split("=", 1)
+    for item in os.environ.get("SHADE_NAMES", "").split(",")
+    if "=" in item
+)
 REPLAY_FILE = os.environ.get("REPLAY_FILE", "/app/replay.json")
 REPLAY_WAIT = 5
 LOG_DIR = os.environ.get("LOG_DIR", "/logs")
 WEB_PORT = int(os.environ.get("WEB_PORT", "8060"))
-WEB_MAX_RECORDS = 5000
+WEB_MAX_RECORDS = 20000
 CONNECT_TIMEOUT = 10
 _session = 0
+# Open connections, for the viewer: session -> client IP, when it opened, last message.
+_live: dict[int, dict] = {}
+# When each shade was last heard from, since this program started.
+_last_seen: dict[str, str] = {}
 
 
 def now() -> str:
@@ -64,6 +74,8 @@ def log(session: int, event: str, data: bytes | None = None, **extra) -> None:
     """Write a readable line (+ hexdump) and a machine-readable JSON line."""
     stamp = now()
     day = stamp[:10]
+    if event == "shade->cloud" and session in _live:
+        _live[session]["last"] = _last_seen[_live[session]["client"]] = stamp
     head = f"{stamp}  #{session}  {event}"
     if extra:
         head += "  " + "  ".join(f"{k}={v}" for k, v in extra.items())
@@ -159,7 +171,15 @@ async def handle(client_reader, client_writer) -> None:
         return
     mode = CLIENT_MODES.get(peer, MODE)
     log(session, "connect", client=peer, mode=mode)
+    _last_seen[peer] = now()
+    _live[session] = {"client": peer, "since": _last_seen[peer], "last": None}
+    try:
+        await serve(session, mode, client_reader, client_writer)
+    finally:
+        del _live[session]
 
+
+async def serve(session: int, mode: str, client_reader, client_writer) -> None:
     if mode == "replay":
         await replay(session, client_reader, client_writer)
         return
@@ -185,6 +205,18 @@ async def handle(client_reader, client_writer) -> None:
         pipe(session, "cloud->shade", up_reader, client_writer),
     )
     log(session, "done")
+
+
+def _shades() -> list[dict]:
+    """Each allowed shade and its newest open connection, if it has one."""
+    out = []
+    for ip in sorted(ALLOWED, key=lambda ip: [int(p) if p.isdigit() else 0 for p in ip.split(".")]):
+        session = max((s for s, c in _live.items() if c["client"] == ip), default=None)
+        live = _live.get(session, {})
+        out.append({"ip": ip, "name": SHADE_NAMES.get(ip), "mode": CLIENT_MODES.get(ip, MODE),
+                    "session": session, "since": live.get("since"), "last": live.get("last"),
+                    "last_seen": _last_seen.get(ip)})
+    return out
 
 
 def _days() -> list[str]:
@@ -223,7 +255,9 @@ async def web(reader, writer) -> None:
         elif path == "/api/info":
             body = json.dumps({"mode": MODE + "".join(f", {k}={v}" for k, v in CLIENT_MODES.items()),
                                "upstream": UPSTREAM, "port": LISTEN_PORT,
-                               "allowed": sorted(ALLOWED), "days": _days()}).encode()
+                               "allowed": sorted(ALLOWED), "days": _days(),
+                               "shades": _shades(),
+                               "live": {s: c["client"] for s, c in _live.items()}}).encode()
         elif path == "/api/records":
             body = json.dumps(_records(params.get("day", ""))).encode()
         else:
