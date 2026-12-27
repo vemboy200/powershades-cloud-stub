@@ -113,6 +113,8 @@
   footer { border-top: 2px solid var(--line); padding: 20px 0 32px; color: var(--dim); font-size: 13px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
   footer p { margin: 0; flex: 1 1 300px; }
+  footer p a { color: inherit; }
+  @media (hover: hover) { footer p a:hover { color: var(--text); } }
   @media (max-width: 600px) {
     .wrap { padding: 0 16px; }
     header .wrap { gap: 10px; }
@@ -153,7 +155,7 @@
     <div id="sessions"></div>
   </section>
 </main>
-<footer><div class="wrap"><div class="clottie" role="img" aria-label="Clottie"></div><p>Not affiliated with PowerShades. Log days are in UTC, times are in your time zone. This page shows raw traffic, so keep it on your home network. <span id="updated"></span></p></div></footer>
+<footer><div class="wrap"><a class="clottie" href="https://clottie.com" target="_blank" rel="noopener noreferrer" aria-label="Clottie"></a><p>Not affiliated with PowerShades. Log days are in UTC, times are in your time zone. This page shows raw traffic, so keep it on your home network. <span id="updated"></span><br><a href="https://github.com/vemboy200/powershades-cloud-stub" target="_blank" rel="noopener noreferrer">Open source</a> under the <a href="https://github.com/vemboy200/powershades-cloud-stub/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>, except the logos and artwork.</p></div></footer>
 <script>
 const $ = (id) => document.getElementById(id);
 const openSessions = new Set();
