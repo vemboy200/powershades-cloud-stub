@@ -105,7 +105,7 @@ Replay keeps the shade available, but the handshake fails within seconds and the
 
 The code and docs are [MIT](LICENSE). Two things inside `viewer.html` aren't:
 
-- **The Clottie logo, mascot and pixel icons**: all rights reserved. Running the stub as is is fine, but please don't reuse the artwork elsewhere without asking.
+- **The PowerShades Stub and Clottie logos and the pixel icons**: all rights reserved. Running the stub as is is fine, but please don't reuse the artwork elsewhere without asking.
 - **The pixel font** is a subset of [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), under the SIL Open Font License 1.1.
 
 Not affiliated with PowerShades. Written with AI assistance and tested on real Gen 1 shades.
