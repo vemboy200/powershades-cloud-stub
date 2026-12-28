@@ -26,5 +26,7 @@ services:
       - MODE=listen
       # Optional per-shade override, e.g. 192.168.1.51=relay
       - CLIENT_MODES=
-      # Read-only log viewer. Keep it on your home network: it shows raw traffic. 0 turns it off.
+      # Optional names for the viewer (you can also edit them on the page), e.g. 192.168.1.50=Kitchen,192.168.1.51=Office
+      - SHADE_NAMES=
+      # Viewer page. Keep it on your home network: it shows raw traffic. 0 turns it off.
       - WEB_PORT=8060

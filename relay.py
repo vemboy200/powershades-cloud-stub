@@ -14,10 +14,13 @@ Settings (environment):
                    real server - the shade gets no replies, like an outage)
                    or "replay" (play back a recorded server side, see below)
   CLIENT_MODES     per-shade override, e.g. "192.168.1.51=replay"
+  SHADE_NAMES      optional names for the viewer, e.g. "192.168.1.51=Kitchen"
+                   (names edited in the viewer are kept in LOG_DIR/names.json
+                   and win over these)
   REPLAY_FILE      recorded session to play back in replay mode
                    (default /app/replay.json, made by make_replay.py)
   LOG_DIR          where logs go (default /logs)
-  WEB_PORT         port for the read-only log viewer (default 8060, 0 = off)
+  WEB_PORT         port for the viewer page (default 8060, 0 = off)
 """
 
 from __future__ import annotations
@@ -37,13 +40,24 @@ CLIENT_MODES = dict(
     for item in os.environ.get("CLIENT_MODES", "").split(",")
     if "=" in item
 )
+SHADE_NAMES = dict(
+    item.strip().split("=", 1)
+    for item in os.environ.get("SHADE_NAMES", "").split(",")
+    if "=" in item
+)
 REPLAY_FILE = os.environ.get("REPLAY_FILE", "/app/replay.json")
 REPLAY_WAIT = 5
 LOG_DIR = os.environ.get("LOG_DIR", "/logs")
 WEB_PORT = int(os.environ.get("WEB_PORT", "8060"))
-WEB_MAX_RECORDS = 5000
+WEB_MAX_RECORDS = 20000
+NAMES_FILE = os.path.join(LOG_DIR, "names.json")
+NAME_MAX_LENGTH = 40
 CONNECT_TIMEOUT = 10
 _session = 0
+# Open connections, for the viewer: session -> client IP, when it opened, last message.
+_live: dict[int, dict] = {}
+# When each shade was last heard from, since this program started.
+_last_seen: dict[str, str] = {}
 
 
 def now() -> str:
@@ -64,6 +78,8 @@ def log(session: int, event: str, data: bytes | None = None, **extra) -> None:
     """Write a readable line (+ hexdump) and a machine-readable JSON line."""
     stamp = now()
     day = stamp[:10]
+    if event == "shade->cloud" and session in _live:
+        _live[session]["last"] = _last_seen[_live[session]["client"]] = stamp
     head = f"{stamp}  #{session}  {event}"
     if extra:
         head += "  " + "  ".join(f"{k}={v}" for k, v in extra.items())
@@ -159,7 +175,15 @@ async def handle(client_reader, client_writer) -> None:
         return
     mode = CLIENT_MODES.get(peer, MODE)
     log(session, "connect", client=peer, mode=mode)
+    _last_seen[peer] = now()
+    _live[session] = {"client": peer, "since": _last_seen[peer], "last": None}
+    try:
+        await serve(session, mode, client_reader, client_writer)
+    finally:
+        del _live[session]
 
+
+async def serve(session: int, mode: str, client_reader, client_writer) -> None:
     if mode == "replay":
         await replay(session, client_reader, client_writer)
         return
@@ -187,6 +211,50 @@ async def handle(client_reader, client_writer) -> None:
     log(session, "done")
 
 
+def _saved_names() -> dict[str, str]:
+    """Names edited in the viewer."""
+    try:
+        with open(NAMES_FILE) as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def _rename(body: bytes) -> bool:
+    """Save a shade's name from {"ip": ..., "name": ...}. An empty name goes back to SHADE_NAMES."""
+    try:
+        data = json.loads(body)
+        ip, name = data["ip"], data["name"].strip()
+        allowed = ip in ALLOWED
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    if not allowed or len(name) > NAME_MAX_LENGTH or not name.isprintable():
+        return False
+    names = _saved_names()
+    if name:
+        names[ip] = name
+    else:
+        names.pop(ip, None)
+    # Written beside the file and renamed over it, so a power cut can't leave half a file.
+    with open(NAMES_FILE + ".tmp", "w") as f:
+        json.dump(names, f, indent=2)
+    os.replace(NAMES_FILE + ".tmp", NAMES_FILE)
+    return True
+
+
+def _shades() -> list[dict]:
+    """Each allowed shade and its newest open connection, if it has one."""
+    out = []
+    names = SHADE_NAMES | _saved_names()
+    for ip in sorted(ALLOWED, key=lambda ip: [int(p) if p.isdigit() else 0 for p in ip.split(".")]):
+        session = max((s for s, c in _live.items() if c["client"] == ip), default=None)
+        live = _live.get(session, {})
+        out.append({"ip": ip, "name": names.get(ip), "mode": CLIENT_MODES.get(ip, MODE),
+                    "session": session, "since": live.get("since"), "last": live.get("last"),
+                    "last_seen": _last_seen.get(ip)})
+    return out
+
+
 def _days() -> list[str]:
     return sorted(
         (f[6:16] for f in os.listdir(LOG_DIR) if f.startswith("relay-") and f.endswith(".jsonl")),
@@ -209,21 +277,35 @@ def _records(day: str) -> list[dict]:
 
 
 async def web(reader, writer) -> None:
-    """Tiny read-only HTTP server: the viewer page and two JSON endpoints."""
+    """Tiny HTTP server: the viewer page, two JSON endpoints to read, and one to rename a shade."""
     try:
         request = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 5)
-        method, target, _ = request.split(b"\r\n", 1)[0].decode().split(" ", 2)
+        first, *lines = request.decode("latin-1").split("\r\n")
+        method, target, _ = first.split(" ", 2)
+        headers = {k.strip().lower(): v.strip() for k, _, v in (line.partition(":") for line in lines)}
         path, _, query = target.partition("?")
         params = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
         status, ctype = "200 OK", "application/json"
-        if method != "GET":
+        if method == "POST" and path == "/api/name":
+            # Insisting on JSON keeps other websites from posting here through someone's browser:
+            # they'd need this server's permission (CORS) first, and it never gives it.
+            length = int(headers.get("content-length", "0"))
+            if headers.get("content-type") != "application/json" or not 0 < length <= 1024:
+                status, body = "400 Bad Request", b"{}"
+            elif _rename(await asyncio.wait_for(reader.readexactly(length), 5)):
+                body = b"{}"
+            else:
+                status, body = "400 Bad Request", b"{}"
+        elif method != "GET":
             status, body = "405 Method Not Allowed", b"{}"
         elif path == "/":
             ctype, body = "text/html; charset=utf-8", _page()
         elif path == "/api/info":
             body = json.dumps({"mode": MODE + "".join(f", {k}={v}" for k, v in CLIENT_MODES.items()),
                                "upstream": UPSTREAM, "port": LISTEN_PORT,
-                               "allowed": sorted(ALLOWED), "days": _days()}).encode()
+                               "allowed": sorted(ALLOWED), "days": _days(),
+                               "shades": _shades(), "can_rename": True,
+                               "live": {s: c["client"] for s, c in _live.items()}}).encode()
         elif path == "/api/records":
             body = json.dumps(_records(params.get("day", ""))).encode()
         else:

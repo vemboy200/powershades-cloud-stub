@@ -3,87 +3,261 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PowerShades Relay</title>
+<meta name="color-scheme" content="light dark">
+<title>PowerShades Stub</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAwUlEQVR42mNgGAWjYBSMdMBIrMLeY/b/STG42OogUWYz0cJyUvSwUBJ8RZYHsYr3Hbcn2gwmWsQrLodR1QH4LBnwECAFMA2k74dmCFDT91QPgSLLgyTlAJIdQKzhNMuGxAYxKVFBckmIbDg2nw5oLqBrIiQ1sdE8BMjxPdVKQnItp0oIUGI52Q6AWUqp5RSFADUsh7cJc/MLcDafFMLPU2TBg5WGOOUmT5zAyIjP8kHbHqCqAyZPnMA4UJZPnjiBEQD/UD7FGWebOgAAAABJRU5ErkJggg==">
+<!-- Everything is in this one file, so the page loads without internet.
+     Font: a subset of Press Start 2P, Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net),
+     SIL Open Font License 1.1 (see OFL.txt), renamed because it's a modified version.
+     The PowerShades Stub and Clottie logos and the pixel icons are not covered by this repo's MIT license (see NOTICE.md). -->
 <style>
+  @font-face { font-family: "Stub Pixel"; src: url(data:font/woff2;base64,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) format("woff2"); }
   :root {
-    --bg: #f6f7f9; --panel: #ffffff; --text: #1d2330; --muted: #667085; --line: #e3e6eb;
-    --shade: #2563eb; --shade-bg: #eaf1ff; --cloud: #0f8a5f; --cloud-bg: #e6f6ef;
-    --event: #8a5a00; --event-bg: #fff4dc; --bad: #b42318; --bad-bg: #fdecea; --mark: #7c3aed;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --bg: #f6f7f9; --card: #ffffff; --text: #1a1c1e; --dim: #5f6672; --line: #e5e7eb;
+    /* --fill is the green of the PowerShades logo; --accent is the same hue, darkened in light mode so text is readable. */
+    --ink: #101018; --accent: #547723; --fill: #8dc63f; --on-fill: #101018;
+    --warn: #8a5a00; --bad: #b42318; --mark: #7c3aed;
+    --logo: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQMAAAAgCAYAAAAWnh3nAAAC2klEQVR42u1cy00EMQyNR1MILXCEy5ZBFQi01AECUQVl7AWOtEAn5oqWzUwc2xln8p60B7L5OC/OGyfjJSUAAAAAAAAAAAAAAID/oOD28U7mEZUn7oS7yHZG9lERb9MOHFxad1QhOK/LnXAX2c7IPirmbRp0U4w659EjKHC/gLm04vPnQTT5p9uT5eQJAoDNDu59MXkIQW0bOD+4GJT7EA+1WdP4eHO6WP7ydYB7AID8bL+poLvcGeREAgCAzo8J0g2PyAAABhIDIGy4CYD7dncGiAq6dUpcMoJ7RAY7BRk7LDAw9+LIIFhUwAYLQJl2VuUW43PAp4zVk5AdbViygzd+ivNCWU3aOKf6fBwyjwyONyevNwmc+Vg4GWf+tirXjt8i/GQhx2y0Ub2FYG3TafsmJ9ulaePalG0Wi0HpRt/o1SIpnMw6hLMaX+KUuY/1XKzy8TkAvxabvIZ7chIZ1TqLxKD0GLDBcYGEi7aVWGnGr23vIQgS27gRRxp+yMk/qGDctbJmPii+M/i70S9FAE5CQMbtqeGFDi2URfn5q+a3H1bc1vZjwe8IWOXX9M4g6GtFChSKbSGEPXDb+xr16kOkigw2vhfoEbxTIdgDv7n2Q/JuFhkg2QiAwAwoBudRAYRg10eBvZ6XgTPM2g46EAJNQhA2ehturZO2ateFO+SbrfidNALQUUSgTQgqTTTK9cGB5h6FW8s14k78zqI+V/a/ym91ZNDh0YCN21kuNAXe7JdslW5cLpynVyISBfMpLVfsYS+llNL9w2O20tXdt2pmPx/X2e/e315LJ0zOC0UGZGv7oIp5azLrSsZhY46WbIjW1pP7kr5I6cti+2hJCFpgQRC0YqBddC58Kkr7sNik2jEsxKC1aJIDv9q7CK++JHOlhbYi++YUF5T0/xfOoy05jy+dNznyu1bHwslbr29JZiM18C9pXzXrRGIDtooOVo4JAAAAAAC0xi9G2gklM+mSzwAAAABJRU5ErkJggg==); --clottie: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAAwUlEQVR42u2XUQ6EIAxEW8L59rB7QGd/NNkYmKKLm5DO+7IpVBlaimZCCCGEEEnxk43J8ZYSAK9t+ynYu5TlRCizFm9mtsfASgJUspMWiTIwDiTzQLIFnUxFIwazow3x2lrUsaDv5xvjcLMc0DmbvCFcZIff4DNL4HQORC/v+ZkALT+zQwFqgk7HyjCFAD7SBdJSH1aepZ93TnsnXWA03UFi8S7wz/Qjfr8wx4N5QyXgR0/PdhNM/y8ghBBCCCGy8gEpFEExE+7PuwAAAABJRU5ErkJggg==);
+    --pixel: "Stub Pixel", ui-monospace, monospace; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #11141a; --panel: #1a1e26; --text: #e6e8ec; --muted: #9aa3b2; --line: #2a303b;
-      --shade: #7aa7ff; --shade-bg: #1b2a45; --cloud: #4fd1a1; --cloud-bg: #14332a;
-      --event: #f2c46d; --event-bg: #3a2f17; --bad: #ff8a80; --bad-bg: #3d1d1b; --mark: #b79cff;
+      --bg: #16181c; --card: #1f2226; --text: #e8eaed; --dim: #9aa0a6; --line: #2f3338;
+      --ink: #66718a; --accent: #8dc63f;
+      --warn: #f2c46d; --bad: #ff8a80; --mark: #b79cff;
+      --logo: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQMAAAAgCAYAAAAWnh3nAAADEklEQVR42u1dy1HkMBC1XBMIKeyRvRDGRkGxBXGwBbVRbBhzWY6kQCbiZIrySHZ/5dbovRNl9OvXH7ekNkwTAAAAAAAAAAAAAADAJVLkxeWcM0mIlNLISpTylHPOPXAXeZ2RbZTL29y7gXPbjhoI1m2Xn6NzF3mdkW1Uwts8olOMKvPoGRS438aJ2vD5/x1L+KefZzPha0SOnBHA2cG9NWaPQCDtA+MHFyNyH+WldtJ0frw9F5//ebuDhQAAc29/dEB3OTOoBQkAADrfJnAdHpkBAAwUDICY6SYA7pueGSAr6NMoccgI7pEZXCm4BobsAdybZgaRsoI9gikKKCm1drIreW4x/3qcCG8Zqzehxkmk/O71bcFvaf7lmaRsfKsNVVemmcHj7dnlJiFXYGFk63a1Mk7pc+38LdLPvAEpt1ZtrPVr9RLRcM+Zn2IH2pLtpd/MdXbLdl5pG5cU6xTOan6OUdZgLYtVPX6LQCBtz+FNwv3e+Ed91MQKBtRtQOvtAoU8SweRrlEzv7S/R0DgrI3jiBqONPxYB1AK96W5vO1zT0b2mcF3Ry9lAB6BQEtQifRWBzqltS/Ponz+qvn2w4pb6TgW/I4ACr+mZwYRrxVrht7LNVvkdVpx27uOerWh9XPxtwkoOfY/j4Az+J/3lPqPyrtZZoBiIwABZsBgsM4KEAiudytwrftlsHKJk3aA6IFAUxAER2/DrXXRllQvPfwJuFJBkhW/syYA9JIRaAuCqIVGtTGONDLvuTV1CFY6iurEHvUQpYIkK37FmUFvWwMrI/VQtCZ7aO0IpSspakUdpaTWgwev7MyDewpX1rb8xdM0TdP9w+9qo5tf7yrhPv79qP7u7+sLSWCJMrnFLlqytWOU7satnadWpUmpM7DgaGsN0fp6ck8ZSyqrtMYipZTSViBogVpA0AYDrdJrCuJcRUmKirhya/5ngiYYtA6amvkljuXJvSXXa5vUyHqagmIRUpPiefTl1q17y605QNubZ6+NhZG31i+lstGbe8lYEj2xi7/2tglHZAUAAAAAAByET5XkYRxqxLFZAAAAAElFTkSuQmCC); --clottie: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAA60lEQVR42u2XXwqDMAzG0+INBPFUO4bvQ/EQY+K7x9ipiuAVdE+FULrY0v2h6/d7MmlS+oVEKxEAAAAAQKEobnTX25Gy2TKPKrcCVFy8mYakzTqiI7ci6HeJJyIy05DcRT/rAM5DayIiuuy7mHwWZ9bNW4y2qZVZt6NtahWSZ+O43+4h2dIZbEzlE2UF8efYOEmg2EWePOtzC3dmh5xBuw4uROqA0LgsR+CfkMawiAJEj0BpVJ+svNR+vnXJH9Pu7ksz6ivwzfZ7tS7luWvc9uUFjcAyj6rt7+mC+3t21+Hi/wUAAAAAAECpPAE/GpA5T5swNgAAAABJRU5ErkJggg==);
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
-  header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 16px; }
-  h1 { font-size: 16px; margin: 0 0 4px; }
-  .meta { color: var(--muted); font-size: 12px; }
-  .meta code { font-family: var(--mono); color: var(--text); }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
-  select, button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
-  button { cursor: pointer; }
-  label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
-  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .stat b { display: block; font-size: 20px; }
-  .stat span { color: var(--muted); font-size: 12px; }
-  details.session { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; }
-  details.session > summary { cursor: pointer; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; list-style: none; }
-  details.session > summary::-webkit-details-marker { display: none; }
-  details.session > summary::before { content: "▸"; color: var(--muted); }
-  details.session[open] > summary::before { content: "▾"; }
-  .sid { font-weight: 600; }
-  .muted { color: var(--muted); font-size: 12px; }
-  .rows { border-top: 1px solid var(--line); padding: 6px 12px 12px; }
-  .row { padding: 8px 0; border-bottom: 1px dashed var(--line); }
-  .row:last-child { border-bottom: 0; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 8px; }
-  .t-shade { color: var(--shade); background: var(--shade-bg); }
-  .t-cloud { color: var(--cloud); background: var(--cloud-bg); }
-  .t-event { color: var(--event); background: var(--event-bg); }
-  .t-bad { color: var(--bad); background: var(--bad-bg); }
-  .size128 { color: var(--mark); font-weight: 600; font-size: 12px; margin-left: 6px; }
-  pre { font-family: var(--mono); font-size: 12px; margin: 6px 0 0; padding: 8px; background: var(--bg); border-radius: 6px; overflow-x: auto; white-space: pre; }
-  .copy { font-size: 11px; padding: 1px 6px; margin-left: 6px; }
-  .empty { text-align: center; color: var(--muted); padding: 40px 16px; background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; }
-  @media (max-width: 600px) { pre { font-size: 10.5px; } .stat b { font-size: 17px; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Pixel frames: drawn by makeFrames() below from the colours above. */
+  .tile, .btn, .pill, .name { border-style: solid; background: transparent; border-image-repeat: stretch; }
+  .tile { border-width: 12px; border-image-source: var(--f-tile); border-image-slice: 10 fill; border-image-width: 10px; }
+  .tile.ghost { border-image-source: var(--f-ghost); }
+  .btn, .name { border-width: 6px; border-image-source: var(--f-btn); border-image-slice: 8 fill; border-image-width: 8px; }
+  .pill { border-width: 4px; border-image-source: var(--f-pill); border-image-slice: 6 fill; border-image-width: 6px; }
+  .btn.primary { border-image-source: var(--f-primary); color: var(--on-fill); }
+  @media (hover: hover) {
+    .btn:hover { border-image-source: var(--f-btn-hover); }
+    .btn.primary:hover { border-image-source: var(--f-btn); color: var(--text); }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  header { border-bottom: 2px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 16px; min-height: 72px; }
+  .logo { flex: none; width: 259px; height: 32px; background: var(--logo) no-repeat; image-rendering: pixelated; }
+  /* The 64x32 logo at 2x, cropped to its drawing. */
+  .clottie { flex: none; width: 124px; height: 26px; background: var(--clottie) -2px -18px / 128px 64px no-repeat; image-rendering: pixelated; }
+  header .pill { margin-left: auto; padding: 0 8px; font-size: 12px; font-weight: 700; color: var(--dim); }
+
+  .hero { padding: 40px 0 28px; }
+  h1 { font: 400 clamp(17px, 3.4vw, 30px)/1.4 var(--pixel); margin: 0 0 14px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { color: var(--dim); font-size: 16px; margin: 0; max-width: 700px; overflow-wrap: anywhere; }
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0; }
+  section { padding: 0 0 40px; }
+
+  .shades { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .shade { display: flex; gap: 12px; align-items: center; height: 100%; padding: 2px; min-width: 0; }
+  .shade > div { min-width: 0; }
+  .shade b { display: block; overflow-wrap: anywhere; }
+  .shade .state { font-size: 13px; font-weight: 700; }
+  .shade .muted { display: block; }
+  .icon { flex: none; width: 64px; height: 34px; background: currentColor; -webkit-mask: var(--i) 0 0 / 64px 34px no-repeat; mask: var(--i) 0 0 / 64px 34px no-repeat; image-rendering: pixelated; }
+  .ok { color: var(--accent); --i: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAARCAYAAAC8XK78AAAAgElEQVR42r1UywrAMAyK+f8f3smdVkphEBM3b4Va87Ai+uBxRucRDAR3PruFQBSHUCTCCDbulzj5gfjban7rXuJm+HGOn6oJaTBrdQ3AUHDyAxhGo1Bx/s5Ls0nlyeXwb4+DJwcdW1IvBR/AHLl8CoBYxGXMe7i7UteIahC5sXRv9REn/0kLjAMAAAAASUVORK5CYII=); }
+  .quiet { color: var(--warn); --i: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAARCAYAAAC8XK78AAAAgUlEQVR42sWVwQ7AIAhDW2Oy//9idvGwbBkOqLM3SRDypEjkZbczM5ewUPCab9lGGCzOQJOEUObELRB/qBWKfyFrigayOKkisOr5AABdhNyj4M0DObGXyh2vuX2FZSJ0GjZrewNdgFFCwAoWq+SiRbbW0KEcRP7xkXj25eJFNJ2dE8nyHCCGaum7AAAAAElFTkSuQmCC); }
+  .off { color: var(--dim); --i: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAARCAYAAAC8XK78AAAAiklEQVR42r1VQQ7AIAiznvb/D3enmW1xhhYcNyPQAlXQfOPrDCcJEoD3eLpEIIJDIIlWaDT8QzF9A/jXaEqqX1U2u2NFByJdodtBiGqfCY1GvuGPAGAzSEpdZGIMTAqNf2igXIQMaGMbgRl4ikQXAldqd0jwIqD+WkfBYns8w+2LZLXc1I+jygbuCSKGLQjyqv72AAAAAElFTkSuQmCC); }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 16px; }
+  .bar h2 { margin-right: auto; }
+  select, button { font: inherit; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; border-radius: 0; margin: 0; }
+  .btn { padding: 2px 10px; }
+  select.btn { appearance: none; -webkit-appearance: none; padding-right: 26px; }
+  .pick { position: relative; display: inline-flex; }
+  .pick::after { content: ""; position: absolute; right: 13px; top: 50%; margin-top: -3px; background: var(--dim); pointer-events: none; width: 10px; height: 6px;
+    clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px); }
+  label { display: inline-flex; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; align-items: center; color: var(--dim); font-size: 14px; }
+  /* Edit, in the bottom right corner like ClassDash's: shows each shade's name as a box to type in. */
+  .edit { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 2px; }
+  .edit[hidden] { display: none; }
+  .edit::before { content: ""; width: 32px; height: 32px; background: currentColor; -webkit-mask: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAaUlEQVR42u2WOw7AIAxDU9T7X9ksTAwtHxlwyJPYIOAnFDALHIMyPkm7T/mQkjfv5coARvZ0YQBVrS4T0gbwUwMSd4DW4Vrnp2uTSxmgJJcwQE1+jIGX8BbcY2AqucR/ABNrzUUfCIIlZMaWGxQ5wyQvAAAAAElFTkSuQmCC) no-repeat; mask: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAaUlEQVR42u2WOw7AIAxDU9T7X9ksTAwtHxlwyJPYIOAnFDALHIMyPkm7T/mQkjfv5coARvZ0YQBVrS4T0gbwUwMSd4DW4Vrnp2uTSxmgJJcwQE1+jIGX8BbcY2AqucR/ABNrzUUfCIIlZMaWGxQ5wyQvAAAAAElFTkSuQmCC) no-repeat; }
+  .editing .edit { color: var(--accent); }
+  .editing #shades > .tile { outline: 2px dashed var(--dim); outline-offset: 2px; }
+  .editing .shade > div { flex: 1; }
+  .name { width: 100%; min-width: 0; margin: 0 0 2px; padding: 0 4px; font: inherit; font-weight: 700; color: var(--text); border-radius: 0; border-image-source: var(--f-field); }
+  .name::placeholder { color: var(--dim); font-weight: 400; }
+  .name:focus { outline: none; border-image-source: var(--f-field-on); }
+  .name.bad { border-image-source: var(--f-field-bad); }
+
+  /* ClassDash's toggle switch. Its track and knob shapes come from makeToggle() below. */
+  .toggle { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 40px; height: 22px; margin: 0; cursor: pointer; background: var(--t-off) no-repeat; }
+  .toggle:checked { background-image: var(--t-on); }
+  .toggle::before { content: ""; position: absolute; background: var(--ink); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  .toggle:checked::before { background: var(--card); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+  .stat { padding: 4px 4px 2px; }
+  .stat b { display: block; font: 400 18px/1.4 var(--pixel); }
+  .stat span, .muted { color: var(--dim); font-size: 13px; }
+
+  details { margin-bottom: 10px; padding: 0 2px; }
+  summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ""; align-self: center; margin: 0 2px; background: var(--dim); width: 6px; height: 10px;
+    clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 8px, 2px 8px, 2px 10px, 0 10px); }
+  [open] > summary::before { margin: 0; width: 10px; height: 6px;
+    clip-path: polygon(0 0, 10px 0, 10px 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px); }
+  .sid { font-weight: 700; }
+  summary .live { color: var(--accent); font-size: 13px; font-weight: 700; margin-left: auto; }
+  summary .closed { color: var(--dim); font-size: 13px; margin-left: auto; }
+  .rows { border-top: 2px solid var(--line); margin-top: 10px; }
+  .row { padding: 10px 0; border-bottom: 2px solid var(--line); }
+  .row:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .tag { font-size: 13px; font-weight: 700; margin-right: 8px; }
+  .t-shade { color: var(--accent); } .t-cloud { color: var(--mark); } .t-event { color: var(--warn); } .t-bad { color: var(--bad); }
+  .size128 { color: var(--mark); font-weight: 700; font-size: 13px; margin-left: 6px; }
+  .copy { font-size: 12px; padding: 0 6px; margin-left: 8px; }
+  pre { font: 12px/1.5 var(--mono); margin: 8px 0 0; padding: 8px 10px; background: var(--bg); border: 2px solid var(--line); overflow-x: auto; }
+  .empty { text-align: center; color: var(--dim); padding: 28px 16px; }
+
+  footer { border-top: 2px solid var(--line); padding: 20px 0 80px; color: var(--dim); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  footer p { margin: 0; flex: 1 1 300px; }
+  footer p a { color: inherit; }
+  @media (hover: hover) { footer p a:hover { color: var(--text); } }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    header .wrap { gap: 10px; }
+    .long { display: none; }
+    .hero { padding: 28px 0 22px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat b { font-size: 15px; }
+    .bar h2 { width: 100%; }
+    pre { font-size: 10.5px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>PowerShades Relay</h1>
-  <div class="meta" id="info">Loading…</div>
-  <div class="controls">
-    <label>Day <select id="day"></select></label>
-    <label>Show
-      <select id="filter">
+<header><div class="wrap">
+  <div class="logo" role="img" aria-label="PowerShades Stub"></div>
+  <span class="pill"><span class="long">Mode: </span><span id="mode">…</span></span>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1 id="headline">PowerShades stub</h1>
+    <p class="lede" id="info">Loading…</p>
+  </div>
+  <section><div class="shades" id="shades"></div></section>
+  <section>
+    <div class="bar">
+      <h2>Connection log</h2>
+      <span class="pick"><select class="btn" id="day" aria-label="Day (UTC)"></select></span>
+      <span class="pick"><select class="btn" id="filter" aria-label="Show">
         <option value="all">Everything</option>
         <option value="data">Data only</option>
         <option value="shade">Shade → cloud</option>
         <option value="cloud">Cloud → shade</option>
-      </select>
-    </label>
-    <label><input type="checkbox" id="auto" checked> Refresh every 5 s</label>
-    <button id="refresh">Refresh now</button>
-    <span class="muted" id="updated"></span>
-  </div>
-</header>
-<main>
-  <div class="stats" id="stats"></div>
-  <div id="sessions"></div>
+      </select></span>
+      <label><input type="checkbox" class="toggle" id="auto" checked> Auto-refresh</label>
+      <button class="btn primary" id="refresh">Refresh</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="sessions"></div>
+  </section>
 </main>
+<button class="btn edit" id="edit" aria-pressed="false" title="Edit the shades' names" hidden>Edit</button>
+<footer><div class="wrap"><a class="clottie" href="https://clottie.com" target="_blank" rel="noopener noreferrer" aria-label="Clottie"></a><p>Not affiliated with PowerShades. Log days are in UTC, times are in your time zone. This page shows raw traffic, so keep it on your home network. <span id="updated"></span><br><a href="https://github.com/vemboy200/powershades-cloud-stub" target="_blank" rel="noopener noreferrer">Open source</a> under the <a href="https://github.com/vemboy200/powershades-cloud-stub/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>, except the <a href="https://github.com/vemboy200/powershades-cloud-stub/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">logos and artwork</a>.</p></div></footer>
 <script>
 const $ = (id) => document.getElementById(id);
 const openSessions = new Set();
-let currentDay = null;
+let editing = false;
+const QUIET_AFTER = 10 * 60e3; // a connected shade sends something about every 2 minutes
+let info = null, records = [], recordsDay = null, drawn = "";
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+// The stepped 8-bit frames from Clottie's apps, as tiny SVGs in the current theme's colours.
+function makeFrames() {
+  const css = getComputedStyle(document.documentElement), c = (n) => css.getPropertyValue("--" + n).trim();
+  const corners = {tile: [4, 2, 1, 1, 0], btn: [3, 1, 1, 0], pill: [2, 1, 0]};
+  const sprite = (size, edge, fill) => {
+    const ins = corners[size], n = 2 * ins.length + 1, inset = (y) => ins[Math.min(y, n - 1 - y)] ?? 0;
+    const inside = (x, y) => y >= 0 && y < n && Math.min(x, n - 1 - x) >= inset(y);
+    let body = "";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      if (!inside(x, y)) continue;
+      const rim = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
+      body += `<rect x='${x * 2}' y='${y * 2}' width='2' height='2' fill='${rim ? edge : fill}'/>`;
+    }
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${n * 2}' height='${n * 2}' shape-rendering='crispEdges'>${body}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  };
+  const set = (name, ...args) => document.documentElement.style.setProperty("--f-" + name, sprite(...args));
+  set("tile", "tile", c("ink"), c("card"));
+  set("ghost", "tile", c("line"), c("bg"));
+  set("btn", "btn", c("ink"), c("card"));
+  set("btn-hover", "btn", c("accent"), c("card"));
+  set("primary", "btn", c("ink"), c("fill"));
+  set("field", "btn", c("ink"), c("bg"));
+  set("field-on", "btn", c("accent"), c("bg"));
+  set("field-bad", "btn", c("bad"), c("bg"));
+  set("pill", "pill", c("ink"), c("line"));
+  const track = (fill) => cells(20, 11, (x, y) => !inCapsule(x, y, 20, 11) ? null : inCapsule(x - 1, y - 1, 18, 9) ? fill : c("ink"));
+  document.documentElement.style.setProperty("--t-off", track(c("card")));
+  document.documentElement.style.setProperty("--t-on", track(c("fill")));
+}
+
+// A grid of 2px cells as an SVG; colourAt gives each cell's colour, or null for empty.
+function cells(w, h, colourAt) {
+  let body = "";
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const colour = colourAt(x, y);
+    if (colour) body += `<rect x='${x * 2}' y='${y * 2}' width='2' height='2' fill='${colour}'/>`;
+  }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w * 2}' height='${h * 2}' shape-rendering='crispEdges'>${body}</svg>`)}")`;
+}
+function inCapsule(x, y, w, h) {
+  const r = h / 2, dx = x + 0.5 - Math.min(Math.max(x + 0.5, r), w - r), dy = y + 0.5 - r;
+  return dx * dx + dy * dy <= r * r;
+}
+
+// The switch, from ClassDash: the knob squeezes while held, and lands on the
+// other end smeared toward the middle before it snaps round.
+function makeToggle() {
+  const knob = {"": [7, 7], ".tg-press": [8, 6], ".tg-land0": [10, 5], ".tg-land1": [9, 6], ".tg-land2": [8, 7]};
+  const style = document.createElement("style");
+  style.textContent = Object.entries(knob).map(([cls, [w, h]]) => {
+    const mask = cells(w, h, (x, y) => ((x + 0.5) / (w / 2) - 1) ** 2 + ((y + 0.5) / (h / 2) - 1) ** 2 <= 1 ? "#000" : null);
+    return `.toggle${cls}::before { width: ${w * 2}px; height: ${h * 2}px; top: ${11 - h}px; left: 4px; -webkit-mask-image: ${mask}; mask-image: ${mask}; }
+      .toggle${cls}:checked::before { left: ${36 - w * 2}px; }`;
+  }).join("\n");
+  document.head.append(style);
+
+  const el = $("auto"), landings = ["tg-land0", "tg-land1", "tg-land2"], ms = [45, 45, 40];
+  let timer;
+  const release = () => el.classList.remove("tg-press");
+  const press = () => { clearTimeout(timer); el.classList.remove(...landings); el.classList.add("tg-press"); };
+  el.closest("label").addEventListener("pointerdown", (e) => { if (e.button === 0) press(); });
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+  el.addEventListener("keydown", (e) => { if (e.key === " " && !e.repeat) press(); });
+  addEventListener("keyup", (e) => { if (e.key === " ") release(); });
+  el.addEventListener("change", () => {
+    release();
+    clearTimeout(timer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const step = (i) => {
+      el.classList.remove(...landings);
+      if (i < landings.length) { el.classList.add(landings[i]); timer = setTimeout(step, ms[i], i + 1); }
+    };
+    step(0);
+  });
+}
+makeFrames();
+makeToggle();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", makeFrames);
 
 function hexdump(hex) {
   const bytes = hex.match(/../g) || [];
@@ -99,7 +273,17 @@ function hexdump(hex) {
 
 function localTime(iso) {
   const d = new Date(iso);
-  return isNaN(d) ? iso : d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"}) + "." + String(d.getMilliseconds()).padStart(3, "0");
+  return isNaN(d) ? iso : d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"});
+}
+
+const shortTime = (iso) => new Date(iso).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+
+function ago(iso) {
+  const min = Math.floor((Date.now() - new Date(iso)) / 60e3);
+  if (min < 1) return "just now";
+  if (min < 60) return `${min} min ago`;
+  if (min < 48 * 60) return `${Math.floor(min / 60)} h ago`;
+  return `${Math.floor(min / 1440)} days ago`;
 }
 
 function kind(ev) {
@@ -109,62 +293,95 @@ function kind(ev) {
   return ["event", "t-event", ev];
 }
 
+const nameOf = (ip) => info?.shades.find(s => s.ip === ip)?.name || ip;
+
 async function loadInfo() {
-  const info = await (await fetch("api/info")).json();
-  $("info").innerHTML = `Mode <code>${esc(info.mode)}</code> · port <code>${info.port}</code> → <code>${esc(info.upstream)}</code> · allowed <code>${esc(info.allowed.join(", "))}</code>`;
-  const sel = $("day");
-  const prev = sel.value;
+  info = await (await fetch("api/info")).json();
+  $("mode").textContent = info.mode;
+  const on = info.shades.filter(s => s.session !== null).length;
+  $("headline").innerHTML = `<em>${on} of ${info.shades.length}</em> shades connected`;
+  $("info").textContent = info.mode === "listen"
+    ? `Standing in for the PowerShades cloud on port ${info.port}. It picks up, never answers, and keeps the shades happy.`
+    : `Standing in for the PowerShades cloud on port ${info.port}. Shades in relay mode are passed through to ${info.upstream}.`;
+  $("edit").hidden = !info.can_rename; // not there on an older relay.py
+  if (!editing) drawShades();
+  const sel = $("day"), prev = sel.value, wasNewest = !prev || prev === sel.options[0]?.value;
   sel.innerHTML = info.days.map(d => `<option>${d}</option>`).join("") || "<option value=''>No logs yet</option>";
-  sel.value = info.days.includes(prev) ? prev : (info.days[0] || "");
+  sel.value = !wasNewest && info.days.includes(prev) ? prev : (info.days[0] || "");
+}
+
+function drawShades() {
+  $("shades").innerHTML = [...info.shades].sort((a, b) => (a.name && b.name ? a.name.localeCompare(b.name) : !!b.name - !!a.name)).map(shade).join("");
+}
+
+function shade(s) {
+  let cls = "off", state = "Not connected", detail = s.last_seen ? `Last seen ${ago(s.last_seen)}` : "Not seen since the stub started";
+  if (s.session !== null) {
+    const heard = s.last || s.since, quiet = Date.now() - new Date(heard) > QUIET_AFTER;
+    [cls, state] = quiet ? ["quiet", "Gone quiet"] : ["ok", "Connected"];
+    detail = s.last ? `Last heard ${ago(s.last)}` : `Connected ${ago(s.since)}`;
+  }
+  const extra = [(s.name || editing) && s.ip, s.mode !== info.mode && info.mode.includes(",") && s.mode].filter(Boolean).join(" · ");
+  return `<div class="tile ${cls === "off" ? "ghost" : ""}"><div class="shade"><span class="icon ${cls}"></span><div>
+    ${editing ? `<input class="name" data-ip="${esc(s.ip)}" value="${esc(s.name || "")}" placeholder="Name" maxlength="40" aria-label="Name for ${esc(s.ip)}">` : `<b>${esc(s.name || s.ip)}</b>`}<span class="state ${cls}">${state}</span>
+    <span class="muted">${detail}</span>${extra ? `<span class="muted">${esc(extra)}</span>` : ""}</div></div></div>`;
 }
 
 async function loadRecords() {
   const day = $("day").value;
-  if (day !== currentDay) { openSessions.clear(); currentDay = day; }
-  const records = day ? await (await fetch("api/records?day=" + encodeURIComponent(day))).json() : [];
-  render(records);
-  $("updated").textContent = "Updated " + new Date().toLocaleTimeString();
+  if (day !== recordsDay) { openSessions.clear(); recordsDay = day; }
+  records = day ? await (await fetch("api/records?day=" + encodeURIComponent(day))).json() : [];
+  render();
 }
 
-function render(records) {
-  const filter = $("filter").value;
+function render() {
+  const filter = $("filter").value, today = recordsDay === info.days[0];
   const sessions = new Map();
-  let up = 0, down = 0, chunks = 0;
+  let up = 0, down = 0, chunks = 0, run = 0;
   for (const r of records) {
-    if (r.session === 0) continue;
-    if (!sessions.has(r.session)) sessions.set(r.session, []);
-    sessions.get(r.session).push(r);
+    // Connection numbers start over when the stub restarts, so keep each run's apart.
+    if (r.session === 0) { if (r.event === "started") run++; continue; }
+    const key = run + "-" + r.session;
+    if (!sessions.has(key)) sessions.set(key, {run, id: r.session, rows: []});
+    sessions.get(key).rows.push(r);
     if (r.hex !== undefined) { chunks++; (r.event === "shade->cloud" ? (up += r.hex.length / 2) : (down += r.hex.length / 2)); }
   }
-  $("stats").innerHTML = [
-    [sessions.size, "connections"], [chunks, "data chunks"], [up, "bytes shade → cloud"], [down, "bytes cloud → shade"],
-  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  // Skip the redraw when nothing changed, so scrolling and selecting text aren't interrupted.
+  const sig = JSON.stringify([recordsDay, filter, records.length, records.at(-1)?.time, info.live, info.shades.map(s => s.name), [...openSessions]]);
+  if (sig === drawn) return;
+  drawn = sig;
 
+  $("stats").innerHTML = [
+    [sessions.size, "connections"], [chunks, "messages"], [up, "bytes shade → cloud"], [down, "bytes cloud → shade"],
+  ].map(([n, l]) => `<div class="tile"><div class="stat"><b>${n.toLocaleString()}</b><span>${l}</span></div></div>`).join("");
   if (!sessions.size) {
-    $("sessions").innerHTML = `<div class="empty">Nothing received yet on this day.<br>Connections appear here when the shade checks in.</div>`;
+    $("sessions").innerHTML = `<div class="tile ghost"><div class="empty">Nothing received on this day yet.<br>Connections show up here when a shade checks in, about once a day.</div></div>`;
     return;
   }
-  const html = [];
-  for (const [id, rows] of [...sessions].reverse()) {
-    const start = rows[0];
-    const client = (rows.find(r => r.client) || {}).client || "?";
-    const bytes = rows.reduce((n, r) => n + (r.hex ? r.hex.length / 2 : 0), 0);
-    const done = rows.some(r => r.event === "done" || r.event === "rejected" || r.event === "upstream failed");
-    const shown = rows.filter(r => {
-      const [k] = kind(r.event);
-      if (filter === "data") return r.hex !== undefined;
-      if (filter === "shade" || filter === "cloud") return k === filter;
-      return true;
-    });
-    html.push(`<details class="session" data-id="${id}" ${openSessions.has(id) ? "open" : ""}>
-      <summary><span class="sid">Connection #${id}</span><span>${esc(client)}</span>
-      <span class="muted">${localTime(start.time)} · ${bytes} bytes · ${done ? "closed" : "open"}</span></summary>
-      <div class="rows">${shown.map(row).join("") || '<div class="muted">Nothing matches this filter.</div>'}</div></details>`);
-  }
-  $("sessions").innerHTML = html.join("");
-  document.querySelectorAll("details.session").forEach(d => d.addEventListener("toggle", () => {
-    const id = Number(d.dataset.id); d.open ? openSessions.add(id) : openSessions.delete(id);
+  $("sessions").innerHTML = [...sessions].reverse().map(([key, {run: r, id, rows}]) => {
+    const live = today && r === run && info.live[id];
+    const client = rows.find(x => x.client)?.client || live;
+    const bytes = rows.reduce((n, x) => n + (x.hex ? x.hex.length / 2 : 0), 0);
+    return `<details class="tile" data-key="${key}" ${openSessions.has(key) ? "open" : ""}><summary><span class="sid">${client ? esc(nameOf(client)) : "Started on an earlier day"}</span>
+      <span class="muted">#${id} · ${shortTime(rows[0].time)} to ${live ? "now" : shortTime(rows.at(-1).time)} · ${bytes.toLocaleString()} bytes</span>
+      <span class="${live ? "live" : "closed"}">${live ? "open" : today ? "closed" : ""}</span></summary>
+      <div class="rows">${openSessions.has(key) ? rowsHtml(rows, filter) : ""}</div></details>`;
+  }).join("");
+  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => {
+    const key = d.dataset.key;
+    if (d.open === openSessions.has(key)) return;
+    d.open ? openSessions.add(key) : openSessions.delete(key);
+    // Only open connections get their messages drawn; a day can hold thousands.
+    d.querySelector(".rows").innerHTML = d.open ? rowsHtml(sessions.get(key).rows, filter) : "";
   }));
+}
+
+function rowsHtml(rows, filter) {
+  return rows.filter(r => {
+    if (filter === "data") return r.hex !== undefined;
+    if (filter === "shade" || filter === "cloud") return kind(r.event)[0] === filter;
+    return true;
+  }).map(row).join("") || '<div class="row muted">Nothing matches this filter.</div>';
 }
 
 function row(r) {
@@ -174,11 +391,10 @@ function row(r) {
   let body = "";
   if (r.hex !== undefined) {
     const n = r.hex.length / 2;
-    body = `<span class="muted">${n} bytes</span>${n === 128 ? '<span class="size128">128-byte block</span>' : ""}
-      <button class="copy" data-hex="${r.hex}">Copy hex</button><pre>${esc(hexdump(r.hex))}</pre>`;
+    body = `<span class="muted"> · ${n} bytes</span>${n === 128 ? '<span class="size128">128-byte block</span>' : ""}
+      <button class="btn copy" data-hex="${esc(r.hex)}">Copy hex</button><pre>${esc(hexdump(r.hex))}</pre>`;
   }
-  return `<div class="row"><span class="tag ${cls}">${esc(label)}</span><span class="muted">${localTime(r.time)}</span>
-    ${extra ? `<span class="muted"> · ${extra}</span>` : ""}${body ? "<div>" + body + "</div>" : ""}</div>`;
+  return `<div class="row"><span class="tag ${cls}">${esc(label)}</span><span class="muted">${localTime(r.time)}</span>${extra ? `<span class="muted"> · ${extra}</span>` : ""}${body}</div>`;
 }
 
 document.addEventListener("click", (e) => {
@@ -187,11 +403,58 @@ document.addEventListener("click", (e) => {
   navigator.clipboard?.writeText(b.dataset.hex).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy hex", 1200); });
 });
 
-async function refresh() { try { await loadInfo(); await loadRecords(); } catch (e) { $("updated").textContent = "Couldn't reach the relay"; } }
-$("refresh").onclick = refresh;
-$("day").onchange = loadRecords;
-$("filter").onchange = loadRecords;
-setInterval(() => { if ($("auto").checked && !document.hidden) refresh(); }, 5000);
+// Names save as you leave a box (or press Enter). Done and Esc both end editing, like in ClassDash.
+let saving = Promise.resolve();
+async function saveName(input) {
+  const ip = input.dataset.ip, name = input.value.trim();
+  try {
+    const res = await fetch("api/name", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ip, name})});
+    if (!res.ok) throw new Error(res.status);
+    input.classList.remove("bad");
+    return true;
+  } catch (e) {
+    input.classList.add("bad");
+    input.title = "Couldn't save this name";
+    return false;
+  }
+}
+async function setEditing(on) {
+  if (!on) {
+    document.activeElement?.blur(); // saves the box being typed in
+    await saving;
+    if (document.querySelector(".name.bad")) return; // keep it on screen instead of losing what was typed
+  }
+  editing = on;
+  document.body.classList.toggle("editing", on);
+  $("edit").textContent = on ? "Done" : "Edit";
+  $("edit").setAttribute("aria-pressed", on);
+  drawShades();
+  if (!on) refresh();
+}
+$("edit").onclick = () => setEditing(!editing);
+$("shades").addEventListener("change", (e) => { if (e.target.matches(".name")) saving = Promise.all([saving, saveName(e.target)]); });
+document.addEventListener("keydown", (e) => {
+  if (!editing) return;
+  if (e.key === "Enter" && e.target.matches(".name")) e.target.blur();
+  if (e.key === "Escape") setEditing(false);
+});
+
+let ticks = 0;
+async function refresh(withLog = true) {
+  try {
+    await loadInfo();
+    if (withLog) await loadRecords();
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString() + ".";
+  } catch (e) {
+    $("headline").textContent = "Can't reach the stub";
+    $("info").textContent = "Is the container running? What's below may be out of date.";
+  }
+}
+$("refresh").onclick = () => refresh();
+$("day").onchange = () => refresh();
+$("filter").onchange = render;
+// The shades update every 5 s, the log (a much bigger download) every 30 s.
+setInterval(() => { if ($("auto").checked && !document.hidden) refresh(++ticks % 6 === 0); }, 5000);
 refresh();
 </script>
 </body>
